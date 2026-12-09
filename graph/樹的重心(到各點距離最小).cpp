@@ -3,7 +3,7 @@
 // 複雜度: O(n)，先算根節點總和，再用換根法遞推其他點
 // 使用方法: 輸入 n 後接 n-1 條邊 (x y)，直接執行即可
 // 輸出: 最佳點的編號 與 對應最小總距離
-
+// 變形: 點權a/邊長len→f[v]=f[u]+(W-2*Wsub[v])*len(W=權和,要long long); 對每點當根求答案(換根DP); 
 #include<iostream>
 #include<algorithm>
 #include<stdio.h>
