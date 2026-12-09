@@ -34,7 +34,7 @@ void dfs_size(int now){
         //cout << now<<' ' << size[now] << endl;
     }
 }
-int f[N];
+long long f[N];
 void dfs_far(int now, int father)
 {
     f[now] = f[father]+n-2*size[now];
@@ -60,7 +60,7 @@ int main(){
     }
     d[1] = 1;
     dfs_size(1);
-    int max_size = 0,max_id;
+    long long max_size = 0; int max_id = 1;
     for(int i = 1;i<=n;i++) max_size+=d[i];
     max_size-=n;
     //cout << "DDDDDDD" << max_size << endl;
@@ -73,7 +73,7 @@ int main(){
     {
         if(f[i]<max_size) max_size = f[i],max_id = i;
     }
-    printf("%d %d",max_id,max_size);
+    printf("%lld %lld",max_id,max_size);
 
     return 0;
 }

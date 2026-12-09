@@ -35,8 +35,8 @@ int son[N],id[N],fa[N],cnt,top[N];
 //重兒子，新編號，父親，count，鍊的頂端
 
 //線段數
-int a[N<<2],lazy[N<<2];
-int res = 0;//查詢答案
+long long a[N<<2], lazy[N<<2];
+long long res = 0;//查詢答案
 void pushdown(int rt,int len)
 {
     lazy[rt<<1]+=lazy[rt];
@@ -80,8 +80,8 @@ void update(int rt,int l,int r,int L,int R,int k)
 {
     if(L<=l && r<=R)
     {
-        lazy[rt]+=k;
-        a[rt]+=k*(r-l+1);
+        lazy[rt] = (lazy[rt]+k)%p;
+        a[rt] = (a[rt]+(long long)k*(r-l+1))%p;
     }else{
         if(lazy[rt])pushdown(rt,r-l+1);
         int mid=(l+r)>>1;
@@ -93,7 +93,7 @@ void update(int rt,int l,int r,int L,int R,int k)
 //============================================================================
 int sumRange(int x,int y)
 {
-    int ans = 0;
+    long long ans = 0;
     while(top[x]!=top[y])
     {
         if(depth[top[x]]<depth[top[y]])swap(x,y);

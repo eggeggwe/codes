@@ -14,8 +14,8 @@ typedef long long ll;
 #define N 1000010
 int n,m;
 
-int a[N],sum[N<<2],Hash[N];
-int L[N<<2],R[N<<2];//index:nodenum val:the nodenum of right or left point
+int a[N],sum[N<<5],Hash[N];
+int L[N<<5],R[N<<5];//index:nodenum val:the nodenum of right or left point
 int T[N<<2];//前綴的概念 index代表第i個節點進來的初始nodeNUM
 int cnt = 0;//nodeNUM
 

@@ -9,6 +9,7 @@
 #include <iostream>
 #include <algorithm>
 #include <cstdio>
+#include <cstdint>
 #include <cmath>
 #include <vector>
 using namespace std;

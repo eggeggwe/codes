@@ -27,6 +27,7 @@ queue<int> q;
 
 int lenght[N],check[N],check_times[N];
 bool spfa(){
+    q = queue<int>();
     memset(check, 0, sizeof(check));
     memset(check_times, 0, sizeof(check_times));
     memset(lenght,0x3f,sizeof(lenght));

@@ -79,7 +79,9 @@ ll ans = 0;
 for(int i = 0;i<x;i++)
 {
     if(h>=lenght[i]) ans+=(h-lenght[i])/x+1;
-}
+    /*claude神奇建議
+    if(lenght[i] < 0x3f3f3f3f3f3f3f3fLL && h >= lenght[i]) ans += (h-lenght[i])/x+1;*/
+    }
 cout << ans<<endl;
 
 return 0;
