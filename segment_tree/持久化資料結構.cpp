@@ -1,11 +1,8 @@
 // n 个整数构成的序列  a，将对于指定的闭区间  [l, r] 查询其区间内的第  k 小值。
-// 使用方法:
-//   Hash[]=排序去重後的離散化陣列, size=去重後大小
-//   T[0]=build(1,size)                版本0 (空樹)
-//   T[i]=update(T[i-1],1,size,x)      在前一版本插入 a[i] 離散化後的位置 x
-//   query(T[l-1],T[r],1,size,k)       查詢區間 [l,r] 第 k 小
-// 注意: 下標從1開始
-
+// 主席樹: 權值線段樹，每次插入只複製根到葉一條鏈，其餘共用→保留每個版本。版本r減版本l-1=區間[l,r]的權值分佈
+// 用法: 離散化→Hash[],size; T[0]=build(1,size); T[i]=update(T[i-1],1,size,x); query(T[l-1],T[r],1,size,k)=區間[l,r]第k小 (下標1起)
+// 查詢: 兩版本同步往下，左半個數>=k往左，否則k-=左半往右
+// 變形: 樹上路徑第k小 sum[u]+sum[v]-sum[lca]-sum[fa[lca]]; 帶修改→外面套BIT; 區間不同值個數→位置記last出現; 區間mex→節點存最後出現位置的min
 #include<iostream>
 #include<algorithm>
 #include<stdio.h>
