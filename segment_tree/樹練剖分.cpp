@@ -1,17 +1,7 @@
-// 如题，已知一棵包 N  个结点的树（连通且无环），每个节点上包含一个数值，需要支持以下操作：
-
-// 1 x y z，表示将树从 x  到  y  结点最短路径上所有节点的值都加上  z。
-
-// 2 x y，表示求树从  x  到  y  结点最短路径上所有节点的值之和。
-
-// 3 x z，表示将以  x  为根节点的子树内所有节点值都加上  z。
-
-// 4 x，表示求以  x  为根节点的子树内所有节点值之和。
-// 使用方法:
-//   dfs1(root,0,1); dfs2(root,root); build(1,1,n)   初始化 (root 為樹根)
-//   addRange(x,y,z) / sumRange(x,y)                  路徑 x→y 加值 / 求和
-//   addSon(x,z)     / sumSon(x)                       子樹加值 / 求和
-// 注意: 點從1開始，w[] 為原始點權，內部轉成 dfs 序存到 wt[]
+// 樹剖: 重兒子優先DFS，使每條重鏈、每棵子樹的dfs序連續→路徑/子樹變成序列區間，配線段樹(懶標)。路徑跨O(logn)條鏈
+// 用法: dfs1(root,0,1); dfs2(root,root); build(1,1,n); addRange/sumRange(x,y)=路徑加/和; addSon/sumSon(x)=子樹加/和 (點1起,mod p)
+// 路徑: 兩點鏈頂較深者先跳,最後同鏈查一段; 跳完較淺的點=LCA; 子樹=[id[x],id[x]+siz[x]-1]
+// 變形: 邊權→權值放較深端點,最後一段查[id[x]+1,id[y]]; 換根子樹查詢; 線段樹換成別的merge(7.8)可維護顏色段數、最大子段和等
 #include<iostream>
 #include<algorithm>
 #include<stdio.h>
