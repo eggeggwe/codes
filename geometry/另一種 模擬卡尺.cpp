@@ -13,17 +13,9 @@ inline int sgn(double x) {
     return x > 0 ? 1 : -1;
 }
 
-struct Point {
-    double x, y;
-    Point(double x = 0, double y = 0) : x(x), y(y) {}
 
-    Point operator-(const Point &b) const { return {x - b.x, y - b.y}; }
-    bool operator<(const Point &b) const { return tie(x, y) < tie(b.x, b.y); }
-    bool operator==(const Point &b) const { return sgn(x - b.x) == 0 && sgn(y - b.y) == 0; }
-
-    double dist2() const { return x * x + y * y; }
-    double len() const { return hypot(x, y); }
-};
+// 這邊要放point
+// -,<,==,dist2,len
 
 inline double cross(Point a, Point b) { return a.x * b.y - a.y * b.x; }
 inline double cross(Point a, Point b, Point o) { return cross(a - o, b - o); }

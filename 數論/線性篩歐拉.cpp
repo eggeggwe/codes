@@ -10,6 +10,9 @@ const int MAXN = 1000005;
 int phi[MAXN];
 vector<int> primes;
 bool is_prime[MAXN];
+//更改BY egg笨蛋
+int minp[MAXN]; // minp[i] 儲存 i 的最小質因數 (Smallest Prime Factor, SPF)
+
 
 void init_phi(int n) {
     fill(is_prime, is_prime + n + 1, true);
@@ -21,10 +24,12 @@ void init_phi(int n) {
         if (is_prime[i]) {
             primes.push_back(i);
             phi[i] = i - 1; // 質數 p 的 phi(p) = p - 1
+            minp[i] = i;//更改BY egg笨蛋
         }
         for (int p : primes) {
             if (1LL * i * p > n) break;
             is_prime[i * p] = false;
+            minp[i * p] = p;//更改BY egg笨蛋
             if (i % p == 0) {
                 phi[i * p] = phi[i] * p; // p 是 i 的質因數
                 break; // 保證線性複雜度

@@ -19,25 +19,6 @@ inline ll mul_mod(ll a, ll b, ll m) {
 #endif
 
 // ==========================================
-// 1. 單點乘法逆元 (利用快速冪與費馬小定理)
-// 適用條件：模數 p 必須是質數，且 gcd(a, p) == 1
-// ==========================================
-ll qpow(ll a, ll b, ll p) {
-    ll res = 1;
-    a %= p;
-    while (b) {
-        if (b & 1) res = mul_mod(res, a, p);
-        a = mul_mod(a, a, p);
-        b >>= 1;
-    }
-    return res;
-}
-
-ll inv_fermat(ll a, ll p) {
-    return qpow(a, p - 2, p);
-}
-
-// ==========================================
 // 2. 單點乘法逆元 (利用擴展歐幾里得 exgcd)
 // 適用條件：只需 gcd(a, m) == 1，模數 m 可以是任意合數
 // ==========================================
@@ -67,30 +48,6 @@ void init_linear_inv(int n, int p) {
     for (int i = 2; i <= n; ++i) {
         inv[i] = (int)(1LL * (p - p / i) * inv[p % i] % p);
     }
-}
-
-// ==========================================
-// 4. 階乘與階乘逆元預處理 (O(n) 預處理，O(1) 查詢組合數 C(n, k))
-// 適用條件：模數 p 為質數，最常考的 ICPC 組合數學模板
-// ==========================================
-ll fact[MAXN], invFact[MAXN];
-
-void init_combination(int n, ll p) {
-    fact[0] = invFact[0] = 1;
-    for (int i = 1; i <= n; i++) {
-        fact[i] = fact[i - 1] * i % p;
-    }
-    // 透過費馬小定理求出最大階乘的逆元
-    invFact[n] = inv_fermat(fact[n], p);
-    // 逆向線性推出所有階乘逆元：invFact[i] = invFact[i+1] * (i+1)
-    for (int i = n - 1; i >= 1; i--) {
-        invFact[i] = invFact[i + 1] * (i + 1) % p;
-    }
-}
-
-ll nCr(int n, int r, ll p) {
-    if (r < 0 || r > n) return 0;
-    return fact[n] * invFact[r] % p * invFact[n - r] % p;
 }
 
 int main() {

@@ -12,24 +12,8 @@ inline int sgn(double x) {
     return x > 0 ? 1 : -1;
 }
 
-struct Point {
-    double x, y;
-    Point(double x = 0, double y = 0) : x(x), y(y) {}
-
-    Point operator+(const Point &b) const { return {x + b.x, y + b.y}; }
-    Point operator-(const Point &b) const { return {x - b.x, y - b.y}; }
-    Point operator*(double s) const { return {x * s, y * s}; }
-    Point operator/(double s) const { return {x / s, y / s}; }
-
-    // 內積 (Dot Product)
-    double operator*(const Point &b) const { return x * b.x + y * b.y; }
-    // 外積 (Cross Product, 叉積)
-    double operator^(const Point &b) const { return x * b.y - y * b.x; }
-
-    bool operator==(const Point &b) const {
-        return sgn(x - b.x) == 0 && sgn(y - b.y) == 0;
-    }
-};
+//point
+//+,-,point *,/,double *,^,==
 
 inline double cross(Point a, Point b, Point o) {
     return (a - o) ^ (b - o);

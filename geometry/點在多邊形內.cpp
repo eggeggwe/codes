@@ -13,15 +13,8 @@ inline int sgn(double x) {
     return x > 0 ? 1 : -1;
 }
 
-struct Point {
-    double x, y;
-    Point(double x = 0, double y = 0) : x(x), y(y) {}
-
-    Point operator+(const Point &b) const { return {x + b.x, y + b.y}; }
-    Point operator-(const Point &b) const { return {x - b.x, y - b.y}; }
-    double operator*(const Point &b) const { return x * b.x + y * b.y; } // 內積
-    double operator^(const Point &b) const { return x * b.y - y * b.x; } // 外積
-};
+//point
+//+,-,double *,^
 
 // 檢查點 p 是否在線段 ab 上 (含端點)
 bool on_segment(Point p, Point a, Point b) {

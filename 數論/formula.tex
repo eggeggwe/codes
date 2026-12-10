@@ -47,16 +47,3 @@ a^b \pmod m & b < \varphi(m) \\
 a^{(b \bmod \varphi(m)) + \varphi(m)} \pmod m & b \ge \varphi(m)
 \end{cases}
 $$
-
-\subsection*{6. 莫比烏斯反演 (Möbius Inversion)}
-定義積性函數 $\mu(n)$：
-$$
-\mu(n) =
-\begin{cases}
-1 & n = 1 \\
-(-1)^k & n \text{ 為 } k \text{ 個互異質因數的乘積} \\
-0 & n \text{ 包含平方質因數因子}
-\end{cases}
-$$
-性質：$\sum_{d \mid n} \mu(d) = [n = 1]$。
-反演公式：若 $f(n) = \sum_{d \mid n} g(d)$，則 $g(n) = \sum_{d \mid n} \mu(d) f(\frac{n}{d})$。

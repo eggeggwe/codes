@@ -13,35 +13,8 @@ inline int sgn(double x) {
     return x > 0 ? 1 : -1;
 }
 
-struct Point {
-    double x, y;
-    Point(double x = 0, double y = 0) : x(x), y(y) {}
-
-    Point operator+(const Point &b) const { return {x + b.x, y + b.y}; }
-    Point operator-(const Point &b) const { return {x - b.x, y - b.y}; }
-    Point operator*(double s) const { return {x * s, y * s}; }
-    Point operator/(double s) const { return {x / s, y / s}; }
-
-    // 內積與外積
-    double operator*(const Point &b) const { return x * b.x + y * b.y; } // dot
-    double operator^(const Point &b) const { return x * b.y - y * b.x; } // cross
-
-    bool operator<(const Point &b) const {
-        if (sgn(x - b.x) != 0) return x < b.x;
-        return y < b.y;
-    }
-    bool operator==(const Point &b) const {
-        return sgn(x - b.x) == 0 && sgn(y - b.y) == 0;
-    }
-
-    double dist2() const { return x * x + y * y; }
-    double len() const { return hypot(x, y); }
-    Point unit() const { return *this / len(); }
-    Point rot90() const { return {-y, x}; } // 逆時針旋轉 90 度
-    Point rot(double rad) const { // 逆時針旋轉 rad 弧度
-        return {x * cos(rad) - y * sin(rad), x * sin(rad) + y * cos(rad)};
-    }
-};
+//point
+//+,-,point *,/,double *,^,<.==,dist2,len,unit,rot90,rot
 
 // 以 o 為參考點計算向量 oa 與 ob 的外積 (轉向判斷: > 0 為左轉/逆時針)
 inline double cross(Point a, Point b, Point o) {
